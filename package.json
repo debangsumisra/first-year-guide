@@ -1,0 +1,11 @@
+{
+  "name": "first-year-guide",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Phase 1 prototype: onboarding, checklist, hostel/PG list and map for SRMCEM Lucknow",
+  "scripts": {
+    "test": "node --test tests/logic.test.js",
+    "check-data": "node tools/check-data.js",
+    "start": "python -m http.server 8000"
+  }
+}

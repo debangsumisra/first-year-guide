@@ -1,0 +1,16 @@
+{
+  "id": "srmcem-lko",
+  "name": "Shri Ramswaroop Memorial College of Engineering and Management",
+  "short": "SRMCEM",
+  "city": "Lucknow",
+  "state": "Uttar Pradesh",
+  "address": "Tiwariganj, Ayodhya Road (Faizabad Road), Lucknow, Uttar Pradesh 226028",
+  "website": "https://srmcem.ac.in/",
+  "maps_url": "https://maps.google.com/maps?cid=10329603112877217425",
+  "lat": 26.8916597,
+  "lng": 81.0730438,
+  "location_source": "Google Maps pin for SRMCEM (from the team doc, 15 Dec 2026)",
+  "location_verified": false,
+  "last_updated": "2026-12-15",
+  "note": "Pin is the Google Maps pin for SRMCEM. Set location_verified to true after someone confirms it is the main gate on Ayodhya Road."
+}

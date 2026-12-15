@@ -1,0 +1,125 @@
+{
+  "lists": {
+    "btech": { "note": "Documents are from SRMCEM's official B.Tech document checklist (form SRMCEM/PO/F/36 (i)).",
+      "sources": [["B.Tech checklist (PDF)", "https://srmcem.ac.in/pdf/admission-dashboard/Check-List-B.Tech.pdf"]] },
+    "pg": { "note": "Documents are from SRMCEM's official MBA and MCA document checklists (forms SRMCEM/PO/F/36 (ii) and (iii)) - both lists are the same.",
+      "sources": [["MBA checklist (PDF)", "https://srmcem.ac.in/pdf/admission-dashboard/Check-List-MBA.pdf"], ["MCA checklist (PDF)", "https://srmcem.ac.in/pdf/admission-dashboard/Check-List-MCA.pdf"]] },
+    "other": { "note": "Showing SRMCEM's B.Tech document list. Your course may need a slightly different list - check your admission letter. (We have official lists for B.Tech, MBA and MCA.)",
+      "sources": [["B.Tech checklist (PDF)", "https://srmcem.ac.in/pdf/admission-dashboard/Check-List-B.Tech.pdf"]] }
+  },
+  "verified": false,
+  "last_updated": "2026-12-15",
+  "sections": [
+    {
+      "id": "admission",
+      "title": "Admission documents (SRMCEM list)",
+      "items": [
+        { "id": "adm-letter", "text": "College allotment letter - 4 photocopies", "note": "For students admitted through counselling." },
+        { "id": "entrance", "text": "Entrance exam result / admit card - 2 photocopies", "note": "JEE Main if you appeared, or management quota papers.", "when": { "course": ["btech", "other"] } },
+        { "id": "entrance-pg", "text": "Entrance exam result / admit card - 2 photocopies", "note": "CUET if you appeared, or management quota papers.", "when": { "course": ["pg"] } },
+        { "id": "fee-receipts", "text": "All fee receipts - 1 photocopy of each", "note": "Including the fee you paid during counselling." },
+        { "id": "marks-10", "text": "Original 10th (High School) certificate + 3 photocopies, and 10th marksheet - 3 photocopies" },
+        { "id": "marks-12", "text": "Original 12th (Intermediate) marksheet + 3 photocopies" },
+        { "id": "lateral", "text": "Original Diploma / B.Sc. marksheet + 3 photocopies", "note": "Only for lateral entry students.", "when": { "course": ["btech", "other"] } },
+        { "id": "ug-marks", "text": "Original UG / PG marksheets (all years) + 3 photocopies", "when": { "course": ["pg"] } },
+        { "id": "tc", "text": "Original Transfer Certificate (TC) + 1 photocopy", "when": { "course": ["btech", "other"] } },
+        { "id": "migration", "text": "Original migration certificate + 1 photocopy", "when": { "course": ["pg"] } },
+        { "id": "character", "text": "Original character certificate", "note": "From the school or college you last attended." },
+        { "id": "gap", "text": "Gap affidavit - notarized, on non-judicial stamp paper", "note": "Only if you had a gap after Class 12.", "when": { "course": ["btech", "other"] } },
+        { "id": "gap-pg", "text": "Affidavit explaining any break in studies - notarized, on non-judicial stamp paper", "note": "Only if you had a break after passing your UG / PG exam.", "when": { "course": ["pg"] } },
+        { "id": "aadhaar", "text": "Aadhaar card - 2 photocopies", "note": "Keep a photo of it on your phone too." },
+        { "id": "covid", "text": "COVID vaccination certificate (fully vaccinated) - 1 photocopy", "note": "Download from CoWIN / DigiLocker." },
+        { "id": "envelopes", "text": "4 self-addressed envelopes, each with a ₹5 postal stamp", "note": "Write your home address on each." }
+      ]
+    },
+    {
+      "id": "certificates",
+      "title": "Category & income certificates",
+      "items": [
+        { "id": "caste", "text": "Original caste certificate + 2 photocopies", "note": "Only for SC / ST / OBC students." },
+        { "id": "income", "text": "Parents' income certificate - 2 photocopies", "note": "Must bring if family income is below ₹2.5 lakh a year (SC/ST) or below ₹2 lakh (others). Also needed for scholarships." },
+        { "id": "domicile", "text": "Domicile certificate", "note": "Only if you passed your qualifying exam outside Uttar Pradesh." }
+      ]
+    },
+    {
+      "id": "photos",
+      "title": "Photos",
+      "items": [
+        { "id": "photos", "text": "5 passport-size colour photos for admission", "note": "Carry a few more (same set) for hostel/PG, bank, SIM and library. Keep a soft copy on your phone." }
+      ]
+    },
+    {
+      "id": "medical",
+      "title": "Medical",
+      "items": [
+        { "id": "medical", "text": "Medical certificate issued by the CMO - 1 photocopy", "note": "CMO = Chief Medical Officer of your district. Get it made before you leave home." },
+        { "id": "blood", "text": "Know your blood group, carry prescriptions", "note": "Bring a 1-month stock of any regular medicines." }
+      ]
+    },
+    {
+      "id": "antiragging",
+      "title": "Anti-ragging",
+      "items": [
+        { "id": "ar-affidavit", "text": "Anti-ragging affidavit by student - on ₹10 non-judicial stamp paper" },
+        { "id": "ar-parent", "text": "Anti-ragging affidavit by parent / guardian - on ₹10 non-judicial stamp paper" },
+        { "id": "ar-online", "text": "Ask if the online anti-ragging undertaking is also needed", "note": "Many colleges also ask for the online form on the official UGC anti-ragging website.", "link": "https://antiragging.in" }
+      ]
+    },
+    {
+      "id": "money",
+      "title": "Fees & money",
+      "items": [
+        { "id": "fee", "text": "Pay the fee instalment and print the receipt", "note": "Pay only through the method written in your admission letter." },
+        { "id": "bank", "text": "Bank account in your own name + passbook / cancelled cheque", "note": "Scholarships are paid into your own account (DBT). Link Aadhaar to it." },
+        { "id": "upi", "text": "UPI working on your phone + some cash", "note": "Small shops and autos may want cash on the first days." },
+        { "id": "deposit-money", "text": "Keep money ready for PG deposit and first month's rent", "when": { "stay": "pg" }, "note": "PGs usually ask for a deposit plus the first month's rent. See the Stay tab." }
+      ]
+    },
+    {
+      "id": "stay",
+      "title": "Hostel / PG papers",
+      "items": [
+        { "id": "hostel-form", "text": "Hostel Application Form (SRMCEM/PO/F/37) + photocopy of hostel fee receipt", "when": { "stay": "hostel" }, "note": "Submit both at the Hostel Warden Office to get your Hostel I-Card.", "link": "https://srmcem.ac.in/admissions/how-to-apply" },
+        { "id": "pg-docs", "text": "Extra ID copies + 2 photos for PG owner", "when": { "stay": "pg" }, "note": "For the rent agreement and police tenant verification." },
+        { "id": "guardian", "text": "Parent / local guardian details and their ID copy", "note": "Hostels and PGs often ask for a local guardian." }
+      ]
+    },
+    {
+      "id": "packing",
+      "title": "Packing",
+      "items": [
+        { "id": "doc-folder", "text": "Waterproof folder for all documents - in your hand bag", "note": "Never put originals in checked luggage." },
+        { "id": "clothes", "text": "Clothes for about a week + one formal set", "note": "For orientation and presentations." },
+        { "id": "woollens", "text": "Woollens, jacket and a quilt", "when": { "winter": true }, "note": "Lucknow gets cold in December and January." },
+        { "id": "toiletries", "text": "Toiletries, towel, slippers" },
+        { "id": "electronics", "text": "Phone charger, power bank, extension board" },
+        { "id": "locks", "text": "Padlock for room / cupboard and a small suitcase lock" },
+        { "id": "meds-kit", "text": "Basic medicines and band-aids", "note": "Fever, stomach upset, headache, plus your regular medicines." },
+        { "id": "utensils", "text": "Water bottle, steel glass, plate and spoon" },
+        { "id": "buy-there", "text": "Don't carry a mattress or pillow", "note": "Buy them near college - see the Map tab (Bedding & bucket)." },
+        { "id": "ticket", "text": "Train ticket PDF and ID saved on your phone", "when": { "outstation": true } }
+      ]
+    }
+  ],
+  "beforeYouPay": [
+    "Visit in person before paying anything. Never pay a full advance online for a place you haven't seen.",
+    "Talk to 2-3 students who live there now, away from the owner.",
+    "Get the rent, deposit, notice period and what is included (food, electricity, Wi-Fi) in writing.",
+    "Ask exactly when and how the deposit is returned, and what can be deducted.",
+    "Check the room at night too: street lights, walking route, who else lives there.",
+    "Check water supply, power backup, fire extinguisher and that windows/doors lock.",
+    "Ask about curfew, guest rules and whether electricity is charged separately by meter.",
+    "Pay by UPI or bank transfer and get a receipt for every payment.",
+    "Check the owner's ID and that they actually own or manage the property.",
+    "Ask if police tenant verification will be done (it is for your safety)."
+  ],
+  "compare": [
+    { "label": "Cost", "hostel": "Official 2025-26 fee per year: ₹80,000 (3-seater), ₹90,000 (double), ₹1,20,000 (single), plus ₹8,000 refundable caution money. Paid in 2 instalments.", "pg": "Varies a lot. Monthly rent, plus deposit; electricity may be extra." },
+    { "label": "Food", "hostel": "College mess (separate for boys and girls), menu run by a student mess committee. Student reviews say mostly veg, eggs twice a week.", "pg": "Some include meals, some don't. Check veg / non-veg." },
+    { "label": "Safety", "hostel": "Inside campus, campus security, warden. Dispensary with resident doctor and 24/7 ambulance on campus.", "pg": "Depends on the owner. Check CCTV, caretaker, area at night." },
+    { "label": "Curfew", "hostel": "Set by the college - not published online, ask the warden.", "pg": "Ranges from strict to none." },
+    { "label": "Distance", "hostel": "Inside campus - no daily travel.", "pg": "Walking distance to a few km. Add travel cost and time." },
+    { "label": "Rules", "hostel": "College rules apply - ask the warden for the rule list.", "pg": "Owner's rules. Read them before paying." },
+    { "label": "Leaving", "hostel": "Usually for the full year.", "pg": "Notice period (often 1 month) - or you can lose the deposit." }
+  ]
+}

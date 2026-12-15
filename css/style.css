@@ -1,0 +1,175 @@
+/* First Year Guide - Gen Z look: dark, bold type, neon gradients, big rounded cards.
+   Colours live in :root - change them here to re-theme the whole app. */
+:root{
+  color-scheme:dark;
+  --bg:#0c0a13;
+  --card:#16121f;
+  --card2:#1e1829;
+  --ink:#f5f1ff;
+  --muted:#a69cba;
+  --line:#2c2439;
+  --violet:#8b5cf6;
+  --pink:#ec4899;
+  --lime:#c8f560;
+  --cyan:#22d3ee;
+  --grad:linear-gradient(120deg,var(--violet),var(--pink));
+  --plum:#8b5cf6;           /* kept for older names used in the code */
+  --plum-ink:#c4b0ff;
+  --gold:var(--lime);
+  --ok:#6ee7a0;
+  --warn:#fbbf72;
+  --sample:#2a2012;
+  --r:22px;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",Mukta,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px;
+  background:
+    radial-gradient(600px 400px at 100% -10%,rgba(236,72,153,.18),transparent 70%),
+    radial-gradient(700px 500px at -20% 10%,rgba(139,92,246,.22),transparent 70%),
+    var(--bg);
+  background-attachment:fixed}
+a{color:var(--plum-ink)}
+h1,h2,h3{font-family:"Space Grotesk","Plus Jakarta Sans",sans-serif;line-height:1.08;margin:0 0 .4em;letter-spacing:-.02em}
+h1{font-size:clamp(32px,8vw,48px);font-weight:700}
+#view > h1{background:linear-gradient(90deg,#fff,#d8c8ff 60%,#ffb3dc);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:24px;font-weight:700;margin-top:1.5em}
+h3{font-size:19px;font-weight:700}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+::selection{background:var(--pink);color:#fff}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.loading{padding:40px 0;color:var(--muted)}
+
+/* top bar - glassy */
+.top{position:sticky;top:0;z-index:900;background:rgba(12,10,19,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{text-decoration:none;font:700 21px "Space Grotesk",sans-serif;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand::before{content:"✦ ";color:var(--lime);-webkit-text-fill-color:var(--lime)}
+.college-tag{font-size:13px;font-weight:700;background:var(--lime);color:#14101c;padding:3px 12px;border-radius:99px}
+
+/* bottom tabs - floating pill */
+.tabs{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 24px));z-index:900;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;
+  background:rgba(22,18,31,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);border-radius:26px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 0;font-size:12px;font-weight:700;text-decoration:none;color:var(--muted);min-height:54px;border-radius:20px;transition:background .2s,color .2s}
+.tabs svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabs a.on{color:#fff;background:var(--grad);box-shadow:0 6px 20px rgba(236,72,153,.35)}
+.tabs a.on svg{stroke-width:2.3}
+
+/* hero */
+.hero{position:relative;overflow:hidden;margin:16px 0 0;padding:24px 22px 26px;border-radius:28px;color:#fff;
+  background:linear-gradient(135deg,#6d28d9 0%,#a21caf 55%,#ec4899 100%);box-shadow:0 20px 50px rgba(139,92,246,.3)}
+.hero::after{content:"";position:absolute;width:220px;height:220px;right:-60px;top:-70px;border-radius:50%;background:radial-gradient(circle,rgba(200,245,96,.55),transparent 65%);pointer-events:none}
+.hero h1{color:#fff}
+.hero p{margin:.2em 0;color:rgba(255,255,255,.88);position:relative}
+.hero .hi{font-weight:700;font-size:18px}
+.big{font:700 clamp(64px,18vw,96px)/1 "Space Grotesk",sans-serif;letter-spacing:-.05em;color:var(--lime);position:relative;text-shadow:0 4px 30px rgba(200,245,96,.35)}
+
+/* cards & buttons */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:12px 0}
+a.card{display:block;transition:transform .15s,border-color .15s}
+a.card:hover{transform:translateY(-2px);border-color:var(--violet)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.grid .card{margin:0}
+.tile .emo{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;font-size:24px;margin-bottom:10px;background:var(--card2);border:1px solid var(--line)}
+.tile.t1 .emo{background:rgba(200,245,96,.14)}
+.tile.t2 .emo{background:rgba(236,72,153,.16)}
+.tile.t3 .emo{background:rgba(34,211,238,.14)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 20px;border-radius:99px;border:1px solid var(--line);background:var(--card2);font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink);transition:transform .12s,filter .12s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 20px rgba(236,72,153,.3)}
+.btn.main:hover{filter:brightness(1.1)}
+.btn.gold{background:var(--lime);border-color:var(--lime);color:#14101c}
+.btn.link{border:0;background:none;color:var(--lime);padding:8px 4px;box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* badges */
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--card2);border:1px solid var(--line);white-space:nowrap}
+.badge.ok{color:#0c2a17;background:var(--ok);border-color:transparent}
+.badge.no{color:var(--muted)}
+.badge.warn{color:var(--warn);background:rgba(251,191,114,.1);border-color:rgba(251,191,114,.4)}
+.badge.sample{background:var(--sample);border-color:transparent;color:var(--warn)}
+.notice{background:linear-gradient(120deg,rgba(139,92,246,.14),rgba(236,72,153,.1));border:1px solid rgba(139,92,246,.35);border-radius:16px;padding:12px 16px;font-size:15px;margin:12px 0}
+.notice a{color:var(--lime)}
+
+/* progress */
+.bar{height:12px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--cyan));border-radius:99px;box-shadow:0 0 14px rgba(200,245,96,.5)}
+
+/* onboarding */
+.ob{max-width:520px;margin:0 auto;padding-top:24px}
+.ob h1{font-size:clamp(30px,8vw,40px)}
+.ob .help{color:var(--muted);margin-bottom:16px}
+.ob input[type=text],.ob input[type=number],.ob input[type=date]{width:100%;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-size:18px}
+.ob input:focus{border-color:var(--violet);outline:none;box-shadow:0 0 0 4px rgba(139,92,246,.25)}
+.choices{display:grid;gap:10px}
+.choice{display:flex;align-items:center;gap:12px;padding:14px 16px;border:2px solid var(--line);border-radius:18px;background:var(--card);cursor:pointer;min-height:56px;font-weight:600;transition:border-color .15s,background .15s}
+.choice input{width:20px;height:20px;accent-color:var(--pink)}
+.choice:has(input:checked){border-color:var(--pink);background:linear-gradient(120deg,rgba(139,92,246,.18),rgba(236,72,153,.14))}
+.ob .nav{display:flex;justify-content:space-between;margin-top:24px;gap:10px}
+.err{color:#ff7a9c;font-size:15px;min-height:1.4em;margin-top:6px}
+
+/* checklist */
+.ck{list-style:none;padding:0;margin:0}
+.ck li{border-top:1px solid var(--line)}
+.ck li:first-child{border-top:0}
+.ck label{display:flex;gap:12px;padding:12px 0;cursor:pointer;min-height:44px}
+.ck input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--lime)}
+.ck .t{font-weight:600}
+.ck .done .t{text-decoration:line-through;color:var(--muted)}
+.ck .n{font-size:14px;color:var(--muted)}
+.add{display:flex;gap:8px;margin-top:8px}
+.add input{flex:1;padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card2)}
+
+/* stays */
+.filters{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:4px 18px;margin:12px 0}
+.filters summary,details.card summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;padding-bottom:12px}
+.fgrid label{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.fgrid select,.fgrid input[type=number]{width:100%;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card2);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:4px 14px;cursor:pointer;min-height:38px;font-size:14px;font-weight:600;background:var(--card2)}
+.chip input{accent-color:var(--pink)}
+.chip:has(input:checked){border-color:var(--pink);background:rgba(236,72,153,.16);color:#fff}
+.stay{position:relative;overflow:hidden}
+.stay::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--grad)}
+.stay h3{margin-bottom:6px}
+.price{font:700 26px "Space Grotesk",sans-serif;color:var(--lime)}
+.facts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--muted);margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--lime);text-transform:uppercase;letter-spacing:.04em}
+.scroll{overflow-x:auto}
+
+/* map */
+.map-wrap{margin:0 -16px}
+#map{height:calc(100dvh - 60px - 90px - 112px);min-height:360px;border-radius:0 0 24px 24px}
+.map-bar{padding:10px 0}
+.pin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.pin b{transform:rotate(45deg);color:#fff;font:700 12px "Plus Jakarta Sans",sans-serif}
+.pin.sample{border-style:dashed}
+.pin.college{width:40px;height:40px;background:var(--lime)!important}
+.pin.college b{color:#14101c;font-size:13px}
+.me-dot{width:18px;height:18px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 6px rgba(37,99,235,.25)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--card);color:var(--ink);border-radius:16px}
+.leaflet-popup-content{font:14px/1.45 "Plus Jakarta Sans",sans-serif;margin:12px 16px}
+.leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:2px}
+
+/* bottom sheet */
+.sheet{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet-back{position:absolute;inset:0;background:rgba(5,3,10,.65);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.sheet-card{position:relative;background:var(--card);border:1px solid var(--line);width:100%;max-width:640px;max-height:88dvh;overflow:auto;border-radius:28px 28px 0 0;padding:24px 18px 30px}
+.sheet-card::before{content:"";display:block;width:44px;height:5px;border-radius:99px;background:var(--line);margin:-12px auto 14px}
+.sheet-x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:50%;background:var(--card2);font-size:26px;cursor:pointer;color:var(--muted)}
+@media (min-width:700px){.sheet{align-items:center}.sheet-card{border-radius:28px}.sheet-card::before{display:none}}
+@media (prefers-reduced-motion:no-preference){
+  .bar i{transition:width .4s cubic-bezier(.2,.8,.2,1)}
+  #view > *{animation:rise .35s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
