@@ -7,7 +7,11 @@ Helps a new student go from "I got admission" to settled in: setup questions, a 
 Nothing is checked in person yet (`verified` = no). Rents and most exact map locations are still missing -
 the app shows "Rent not known yet" and lists unmapped places under the map instead of guessing.
 
-## How to run it
+## Live site
+
+**https://debangsumisra.github.io/first-year-guide/** (GitHub Pages, updates a minute or two after each push to `main`).
+
+## How to run it on your laptop
 
 1. Double-click **`start.bat`**. A black window opens - keep it open.
 2. Your browser opens **http://localhost:8000**. (If not, type that address yourself.)
@@ -17,7 +21,7 @@ Tip: open **http://localhost:8000/?demo** to look around with a pretend student,
 
 To see it on your phone at the same time: use the same Wi-Fi, find your laptop's IP
 (run `ipconfig`, look for "IPv4 Address", e.g. 192.168.1.5) and open `http://192.168.1.5:8000` on the phone.
-("Where am I?" on the map only works on the laptop for now - phones need https, which we get when we put it online.)
+("Where am I?" needs https on phones - use the live site link above for that.)
 
 Do not open `index.html` directly by double-clicking it - the data won't load.
 
