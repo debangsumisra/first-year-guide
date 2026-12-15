@@ -79,15 +79,15 @@
     }
     $('#view').innerHTML = `<form class="ob" id="obForm">
       ${step === 0 ? `<p class="notice">Your answers are saved <b>only on this phone</b>. Nothing is sent to anyone.</p>` : ''}
-      <p class="muted small">Question ${step + 1} of ${STEPS.length}</p>
-      <div class="bar"><i style="width:${(step / STEPS.length) * 100}%"></i></div>
-      <h1 style="margin-top:18px"><label for="ans">${esc(s.q)}</label></h1>
+      <div class="steps">${STEPS.map((_, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div>
+      <span class="tag">Step ${step + 1} of ${STEPS.length}</span>
+      <h1 style="margin-top:12px"><label for="ans">${esc(s.q)}</label></h1>
       ${s.help ? `<p class="help">${esc(s.help)}</p>` : ''}
       ${input}
       <div class="err" id="obErr"></div>
       <div class="nav">
         ${step > 0 ? '<button type="button" class="btn" id="obBack">Back</button>' : '<span></span>'}
-        <button class="btn main">${step === STEPS.length - 1 ? 'Finish' : 'Next'}</button>
+        <button class="btn main">${step === STEPS.length - 1 ? 'Build my plan' : 'Continue'} <span class="arrow">→</span></button>
       </div></form>`;
     const first = $('#ans') || $('input[name=ans]');
     if (first && s.type !== 'choice') first.focus();
@@ -120,27 +120,36 @@
     const inBudget = stays.filter(s => Lg.fitsBudget(s.rent, profile.budget)).length;
     const rentsKnown = stays.some(s => s.rent != null);
 
+    const pct = all.length ? done / all.length * 100 : 0;
+    const ic = d => `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
     $('#view').innerHTML = `
       <section class="hero">
-        <p class="hi">hey 👋 ${esc(profile.homeCity)} → ${esc(D.college.city)}</p>
+        <span class="tag">✦ Campus HQ</span>
         ${when}
-        <p>${esc(profile.course)} · ${esc(D.college.name)}</p>
+        <p class="route">${esc(profile.homeCity)} → ${esc(D.college.city)} · ${esc(profile.course)}</p>
+        <a class="ready" href="#checklist">
+          <span class="spread"><span>Before-you-leave checklist</span><b>${done}/${all.length} done</b></span>
+          <span class="bar"><i style="width:${pct}%"></i></span>
+        </a>
       </section>
-      <div class="grid" style="margin-top:16px">
-        <a class="card tile t1" href="#checklist" style="text-decoration:none;color:inherit">
-          <div class="emo">✅</div><h3>Before you leave</h3>
-          <p class="muted">${done} of ${all.length} things ready</p>
-          <div class="bar"><i style="width:${all.length ? done / all.length * 100 : 0}%"></i></div>
+      <div class="bento">
+        <a class="card tile wide" href="#stay">
+          <span class="spread"><span class="row"><span class="ico indigo">${ic('M3 21V8l9-5 9 5v13M8 21v-6h8v6')}</span>
+            <span><h3>Where to stay</h3><span class="muted small">Hostel vs PG, compared</span></span></span><span class="go">›</span></span>
+          <span class="inner">${stays.length} places for you · ${rentsKnown ? `${inBudget} with rent within ${inr(profile.budget)}` : 'rents not collected yet'}</span>
         </a>
-        <a class="card tile t2" href="#stay" style="text-decoration:none;color:inherit">
-          <div class="emo">🏠</div><h3>Where to stay</h3>
-          <p class="muted">${stays.length} places for you · ${rentsKnown ? `${inBudget} with rent within ${inr(profile.budget)}` : 'rents not collected yet'}</p>
-          <span class="btn link">Compare hostel and PG →</span>
+        <a class="card tile" href="#map">
+          <span class="spread"><span class="ico lime">${ic('M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12zM12 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z')}</span><span class="go">›</span></span>
+          <h3>Map</h3><span class="muted small">Shops, mess, medical, ATMs near college</span>
         </a>
-        <a class="card tile t3" href="#map" style="text-decoration:none;color:inherit">
-          <div class="emo">📍</div><h3>Map around college</h3>
-          <p class="muted">PGs, hostels, bedding shops, mess, medical, ATMs, SIM shops and more.</p>
+        <a class="card tile" href="#checklist">
+          <span class="spread"><span class="ico green">${ic('M20 6L9 17l-5-5')}</span><span class="go">›</span></span>
+          <h3>Checklist</h3><span class="muted small">Documents & packing for ${esc(profile.course)}</span>
         </a>
+        <button type="button" class="card tile wide sos-tile" id="sosTile">
+          <span class="row"><span class="ico coral">${ic('M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z')}</span>
+          <span><h3>Safety & emergency</h3><span class="muted small">112 · ambulance · women helpline · anti-ragging</span></span></span>
+        </button>
       </div>
       <h2>Your answers</h2>
       <div class="card">
@@ -159,6 +168,7 @@
       </div>
       <h2>Coming in later phases</h2>
       <p class="muted">Trains from ${esc(profile.homeCity)}, station to college, day-one steps, budget tracker, reminders, safety & emergency, seniors' tips.</p>`;
+    $('#sosTile').onclick = openSOS;
     $('#editProfile').onclick = () => { draft = { ...profile }; step = 0; location.hash = '#start'; };
     $('#resetAll').onclick = () => openSheet(`<h2 id="sheetTitle">Delete all your data?</h2>
       <p>This removes your answers and ticks from this device. It cannot be undone.</p>
@@ -486,6 +496,23 @@
   function closeSheet() { $('#sheet').hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
   $('#sheet').addEventListener('click', e => { if (e.target.closest('[data-close]')) closeSheet(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet(); });
+
+  // ---------------- SOS ----------------
+  // Official public numbers only. Never add a private person's number here.
+  const SOS = [
+    ['112', 'Emergency (police, fire, ambulance)', 'All of India, 24x7', 'main'],
+    ['108', 'Ambulance', 'Free, 24x7'],
+    ['1090', 'Women Power Line (UP Police)', 'For women, 24x7'],
+    ['1800-180-5522', 'National Anti-Ragging Helpline', 'Toll-free, 24x7']
+  ];
+  function openSOS() {
+    openSheet(`<h2 id="sheetTitle" class="sos-title"><i></i>Safety & emergency</h2>
+      <p class="muted small">Tap to call. If calling doesn't start, dial the number shown.</p>
+      <div class="sos-list">${SOS.map(([n, t, sub, main]) =>
+        `<a class="sos-row ${main || ''}" href="tel:${n.replace(/-/g, '')}"><span><b>${esc(t)}</b><span class="small">${esc(sub)}</span></span><span class="num">${esc(n)}</span></a>`).join('')}</div>
+      <p class="muted small">Ragging can also be reported at antiragging.in. College warden and helpdesk numbers will be added once we confirm them.</p>`);
+  }
+  $('#sosBtn').onclick = openSOS;
 
   // ---------------- Router ----------------
   const VIEWS = { home: renderHome, checklist: renderChecklist, stay: renderStay, map: renderMap };
